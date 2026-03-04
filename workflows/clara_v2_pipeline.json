@@ -1,0 +1,58 @@
+{
+  "name": "Clara V2 Pipeline - Onboarding Update",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// INPUT: Onboarding transcript + existing v1 memo\nconst onboardingTranscript = $input.first().json.onboarding_transcript || 'PASTE ONBOARDING TRANSCRIPT HERE';\nconst v1Memo = $input.first().json.v1_memo; // Pass in v1 memo JSON\n\nconst prompt = `You are a data extraction assistant for Clara Answers.\n\nBelow is an onboarding call transcript and the existing v1 account memo.\nExtract ONLY the new or updated fields from the onboarding transcript.\nDo NOT re-extract unchanged fields. Return a JSON patch object with only what changed.\n\nFor each changed field include:\n- field_name: the field that changed\n- old_value: what it was in v1 (from the memo)\n- new_value: the confirmed value from onboarding\n- reason: why it changed\n\nAlso return: updated_memo (full v2 memo with all fields merged).\n\nExisting V1 Memo:\n${JSON.stringify(v1Memo, null, 2)}\n\nOnboarding Transcript:\n${onboardingTranscript}\n\nReturn ONLY JSON in this format:\n{\n  \"changes\": [ { \"field_name\": string, \"old_value\": any, \"new_value\": any, \"reason\": string } ],\n  \"updated_memo\": { ...full v2 memo... }\n}\nNo markdown, no explanation.`;\n\nconst response = await fetch('https://api.anthropic.com/v1/messages', {\n  method: 'POST',\n  headers: {\n    'Content-Type': 'application/json',\n    'x-api-key': $env.ANTHROPIC_API_KEY,\n    'anthropic-version': '2023-06-01'\n  },\n  body: JSON.stringify({\n    model: 'claude-sonnet-4-20250514',\n    max_tokens: 3000,\n    messages: [{ role: 'user', content: prompt }]\n  })\n});\n\nconst data = await response.json();\nconst resultText = data.content[0].text;\nlet result;\ntry {\n  result = JSON.parse(resultText.replace(/```json|```/g, '').trim());\n} catch(e) {\n  result = { error: 'Parse failed', raw: resultText };\n}\n\nreturn [{ json: result }];"
+      },
+      "id": "extract-onboarding-updates",
+      "name": "Extract Onboarding Updates",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// INPUT: Updated memo from previous node\nconst updatedMemo = $input.first().json.updated_memo;\n\nconst prompt = `You are an AI agent configuration specialist for Clara Answers.\n\nUsing the updated v2 account memo below, generate a Retell Agent Spec v2 JSON.\nThe system_prompt MUST reflect the confirmed (not inferred) values from onboarding.\n\nSchema same as v1 but version = 'v2'.\n\nAccount Memo v2:\n${JSON.stringify(updatedMemo, null, 2)}\n\nReturn ONLY the JSON. No markdown.`;\n\nconst response = await fetch('https://api.anthropic.com/v1/messages', {\n  method: 'POST',\n  headers: {\n    'Content-Type': 'application/json',\n    'x-api-key': $env.ANTHROPIC_API_KEY,\n    'anthropic-version': '2023-06-01'\n  },\n  body: JSON.stringify({\n    model: 'claude-sonnet-4-20250514',\n    max_tokens: 3000,\n    messages: [{ role: 'user', content: prompt }]\n  })\n});\n\nconst data = await response.json();\nconst specText = data.content[0].text;\nlet spec;\ntry {\n  spec = JSON.parse(specText.replace(/```json|```/g, '').trim());\n} catch(e) {\n  spec = { error: 'Parse failed', raw: specText };\n}\n\nspec.version = 'v2';\nreturn [{ json: { updated_memo: updatedMemo, agent_spec_v2: spec, changes: $input.first().json.changes } }];"
+      },
+      "id": "generate-agent-spec-v2",
+      "name": "Generate Agent Spec V2",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Generate changelog from changes array\nconst changes = $input.first().json.changes || [];\nconst accountId = $input.first().json.updated_memo?.account_id || 'unknown';\nconst today = new Date().toISOString().split('T')[0];\n\nlet changelogMd = `# Changelog - ${accountId}\\n\\n`;\nchangelogMd += `## v1 → v2 Update\\n`;\nchangelogMd += `**Date:** ${today}\\n`;\nchangelogMd += `**Source:** Onboarding Call\\n\\n`;\nchangelogMd += `### Changes\\n\\n`;\n\nif (changes.length === 0) {\n  changelogMd += `No changes detected.\\n`;\n} else {\n  changes.forEach(c => {\n    changelogMd += `#### ${c.field_name}\\n`;\n    changelogMd += `- **Old (v1):** ${JSON.stringify(c.old_value)}\\n`;\n    changelogMd += `- **New (v2):** ${JSON.stringify(c.new_value)}\\n`;\n    changelogMd += `- **Reason:** ${c.reason}\\n\\n`;\n  });\n}\n\nconst changelogJson = {\n  account_id: accountId,\n  version_from: 'v1',\n  version_to: 'v2',\n  date: today,\n  source: 'onboarding_call',\n  changes: changes\n};\n\nreturn [{ json: { changelog_md: changelogMd, changelog_json: changelogJson } }];"
+      },
+      "id": "generate-changelog",
+      "name": "Generate Changelog",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [900, 400]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{ "node": "Extract Onboarding Updates", "type": "main", "index": 0 }]]
+    },
+    "Extract Onboarding Updates": {
+      "main": [[{ "node": "Generate Agent Spec V2", "type": "main", "index": 0 }]]
+    },
+    "Generate Agent Spec V2": {
+      "main": [[{ "node": "Generate Changelog", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": {
+    "description": "Clara Pipeline B: Onboarding transcript → Account Memo v2 → Agent Spec v2 → Changelog"
+  }
+}

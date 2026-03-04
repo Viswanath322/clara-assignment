@@ -1,0 +1,41 @@
+{
+  "name": "Clara V1 Pipeline - Demo to Agent",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manualTrigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "return [{json:{account_id:\"bens_electric\",company_name:\"Ben's Electric\",business_hours:{days:null,start:null,end:null,timezone:null},office_address:null,services_supported:[\"Electrical repairs\",\"Electrical inspections\",\"Electrical maintenance\"],emergency_definition:[\"Power outage\",\"Electrical hazard\"],emergency_routing_rules:{route_to:\"on_call_electrician\",order:[\"primary_on_call_technician\",\"secondary_on_call_technician\"],fallback:\"collect caller details and notify dispatch\"},non_emergency_routing_rules:{during_business_hours:\"transfer to office staff\",after_hours:\"collect caller details\"},call_transfer_rules:{timeout_seconds:null,retry_attempts:null,failure_message:\"I'm sorry I couldn't reach the technician. Someone will follow up shortly.\"},integration_constraints:[],after_hours_flow_summary:\"Emergency calls route to on-call electrician after hours.\",office_hours_flow_summary:\"During business hours callers are transferred to office staff.\",questions_or_unknowns:[\"Business hours not specified\",\"Office address not mentioned\"],notes:\"Generated from demo transcript\"}}];"
+      },
+      "id": "accountMemo",
+      "name": "Generate Account Memo",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "return [{json:{agent_name:\"Clara Agent - Ben's Electric\",voice_style:\"friendly_professional\",version:\"v1\",system_prompt:\"You are Clara, the AI answering assistant for Ben's Electric. Greet callers, identify their needs, determine if the call is an emergency, and route appropriately.\",key_variables:{timezone:null,business_hours:null,office_address:null,emergency_routing:\"on_call_electrician\"},tool_invocation_placeholders:[\"transfer_call\",\"create_service_request\",\"notify_dispatch\"],call_transfer_protocol:{attempt_transfer:true,retry_attempts:1,timeout_seconds:null},fallback_protocol:{on_transfer_failure:\"Apologize and inform the caller dispatch will contact them shortly.\"}}}];"
+      },
+      "id": "agentSpec",
+      "name": "Generate Agent Spec",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [750, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{ "node": "Generate Account Memo", "type": "main", "index": 0 }]]
+    },
+    "Generate Account Memo": {
+      "main": [[{ "node": "Generate Agent Spec", "type": "main", "index": 0 }]]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "account_id": "bens_electric",
+  "company_name": "Ben's Electric",
+  "business_hours": {
+    "days": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+    "start": "08:00",
+    "end": "17:00",
+    "timezone": "America/New_York"
+  },
+  "office_address": "123 Main Street, Springfield",
+  "services_supported": [
+    "Electrical repairs",
+    "Electrical inspections",
+    "Electrical maintenance"
+  ],
+  "emergency_definition": [
+    "Power outage",
+    "Electrical fire risk",
+    "Dangerous wiring issues"
+  ],
+  "emergency_routing_rules": {
+    "route_to": "on_call_electrician",
+    "order": [
+      "primary_on_call_electrician",
+      "backup_on_call_electrician"
+    ],
+    "fallback": "notify dispatch team"
+  },
+  "non_emergency_routing_rules": {
+    "during_business_hours": "transfer to office receptionist",
+    "after_hours": "collect details and schedule next-day service"
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": 60,
+    "retry_attempts": 2,
+    "failure_message": "I'm sorry I couldn't reach the technician. Our dispatch team will contact you shortly."
+  },
+  "integration_constraints": [
+    "Never create sprinkler jobs in ServiceTrade"
+  ],
+  "after_hours_flow_summary": "Emergency calls transfer directly to the on-call electrician. If transfer fails after 60 seconds, dispatch is notified.",
+  "office_hours_flow_summary": "During business hours callers are transferred to the receptionist after collecting name and phone number.",
+  "questions_or_unknowns": [],
+  "notes": "Operational configuration finalized during onboarding."
+}

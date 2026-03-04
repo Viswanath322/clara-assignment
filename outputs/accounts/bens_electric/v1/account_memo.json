@@ -1,0 +1,99 @@
+{
+  "account_id": "bens-electric-001",
+  "version": "v1",
+  "source": "demo_call",
+  "generated_at": "2025-01-09",
+  "company_name": "Ben's Electric Solutions",
+  "contact_name": "Ben Penoyer",
+  "contact_email": "ben@benselectricsolutionsteam.com",
+  "contact_phone": "403-975-1773",
+  "business_hours": {
+    "days": "Monday to Friday",
+    "start": "08:00",
+    "end": "18:00",
+    "timezone": "America/Edmonton",
+    "notes": "Standard hours inferred from demo (agent declined 6am slot, offered 8am+). Exact hours NOT confirmed on demo call."
+  },
+  "office_address": {
+    "city": "Calgary",
+    "province": "Alberta",
+    "country": "Canada",
+    "full_address": "NOT PROVIDED - Ben works from home. No office address confirmed."
+  },
+  "services_supported": [
+    "Outlet replacements",
+    "Aluminum wiring mitigation",
+    "EV charger installation",
+    "Hot tub electrical hookup (240V circuits)",
+    "Panel changes",
+    "Fixture replacements",
+    "Renovations",
+    "Troubleshooting",
+    "Custom home electrical",
+    "Tenant improvement electrical",
+    "Service calls",
+    "Generator hookup (transfer switch)"
+  ],
+  "services_not_supported": [
+    "Gemstone lights",
+    "Full hot tub installation (non-electrical)",
+    "Emergency services (general public) - only for select property managers"
+  ],
+  "emergency_definition": [
+    "Gas station pump failure (for property manager client only)",
+    "Any call described by caller as urgent requiring immediate response"
+  ],
+  "emergency_routing_rules": {
+    "primary_contact": "Ben Penoyer (owner) - direct cell",
+    "after_hours_emergency": "Ben is on-call for select clients only (e.g., property manager running gas stations)",
+    "general_public_emergencies": "Defer to other providers - Ben does not offer general emergency service",
+    "order": ["Ben Penoyer"],
+    "fallback": "Apologize, take message, assure follow-up next business day"
+  },
+  "non_emergency_routing_rules": {
+    "during_hours": "Collect name, number, job details, preferred time - notify Ben via email/text",
+    "after_hours": "Collect name, number, job details - schedule callback or appointment during next business hours",
+    "assign_to": "Ben Penoyer (primary); Greg (operations manager - joining later in 2025)"
+  },
+  "call_transfer_rules": {
+    "transfer_to_ben_directly": "Emergency calls from known clients (e.g., property manager)",
+    "screen_first": "All other calls - Clara screens, collects info, routes notification",
+    "personal_numbers_bypass": "Family and close personal contacts bypass Clara screening",
+    "preferred_contractors_bypass": "Select high-value contractor clients may be set to route directly",
+    "timeout": "NOT CONFIRMED on demo call",
+    "fallback_if_transfer_fails": "Take message, assure Ben will call back promptly"
+  },
+  "integration_constraints": [
+    "CRM is Jobber - integration with Clara is IN PROGRESS (not yet live)",
+    "QuickBooks used for accounting",
+    "Manual handoff to Jobber required until integration is complete",
+    "Do NOT auto-confirm job appointments - suggest preferred times only",
+    "Ben or Greg must approve final scheduling in Jobber"
+  ],
+  "after_hours_flow_summary": "Clara answers call. Greets caller. Asks purpose. If emergency AND caller is a known property manager client, transfer to Ben immediately. If general emergency, apologize and defer to emergency services. If non-emergency, collect name, number, job description, preferred callback time. Assure follow-up during business hours.",
+  "office_hours_flow_summary": "Clara answers call. Greets caller as Ben's Electric Solutions. Asks purpose of call. Collects name and callback number. Gathers job details (type of work, location, urgency). Suggests preferred appointment time (site visit or service call). Does NOT confirm final booking. Notifies Ben via email and text with full summary.",
+  "plan_details": {
+    "product": "Clara Answering Agent",
+    "plan": "Starter - $249/month",
+    "minutes_included": 500,
+    "term": "3 months",
+    "currency": "CAD"
+  },
+  "team": {
+    "owner": "Ben Penoyer",
+    "field_staff": "3 journeymen + 1 apprentice (pending)",
+    "subcontractors": "2 (used for overflow)",
+    "incoming_ops_manager": "Greg (start date TBD 2025)"
+  },
+  "questions_or_unknowns": [
+    "Exact business hours not confirmed - 8am start inferred from demo, closing time unknown",
+    "Exact office/service address not provided (works from home)",
+    "Specific after-hours emergency contacts beyond Ben not confirmed",
+    "Transfer timeout duration not discussed",
+    "Greg's contact details and role handoff timeline unknown",
+    "Which contractor clients should bypass Clara screening - list not provided",
+    "Weekend availability not confirmed beyond 'occasional'",
+    "Holiday coverage not discussed"
+  ],
+  "notes": "Ben is a sole proprietor electrician in Calgary, AB with 8 years in business and 30 years of experience. Growing from 2 to 3 vans in 2025. Uses Jobber as CRM. Clara integration with Jobber is pending. Ben handles all admin currently. Greg joining as ops manager. Emergency on-call limited to one property manager client (gas stations). Ben expressed strong interest in Clara after demo - signed up for 3-month starter plan."
+}
