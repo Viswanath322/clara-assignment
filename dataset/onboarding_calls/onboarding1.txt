@@ -1,0 +1,15 @@
+Agent: Thanks for joining the onboarding call for Ben's Electric.
+
+Customer: Sure.
+
+Agent: Can you confirm your business hours?
+Customer: We operate Monday through Friday from 8 AM to 5 PM Eastern Time.
+
+Agent: What is the office address?
+Customer: 123 Main Street, Springfield.
+
+Agent: What should happen if the on-call electrician cannot be reached?
+Customer: Retry the transfer twice, then notify dispatch.
+
+Agent: Any system integration rules?
+Customer: Yes, never create sprinkler jobs in ServiceTrade.

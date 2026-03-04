@@ -1,0 +1,15 @@
+Agent: This is the onboarding for Quick Garage Doors.
+
+Customer: Yes.
+
+Agent: Confirm your working hours.
+Customer: Monday through Saturday, 8 AM to 7 PM Mountain Time.
+
+Agent: Office address?
+Customer: 321 Cedar Road, Denver.
+
+Agent: If emergency technician is unreachable?
+Customer: Retry twice and escalate to dispatch.
+
+Agent: Any integration rules?
+Customer: Do not create unrelated service jobs.

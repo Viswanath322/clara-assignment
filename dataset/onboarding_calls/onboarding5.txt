@@ -1,0 +1,15 @@
+Agent: Welcome to the onboarding session for Elite Roofing.
+
+Customer: Thank you.
+
+Agent: What are your business hours?
+Customer: Monday to Friday, 8 AM to 4 PM Eastern Time.
+
+Agent: Office address?
+Customer: 555 Maple Drive, Atlanta.
+
+Agent: What if the on-call roofer cannot answer?
+Customer: Retry twice and notify the operations team.
+
+Agent: Any system restrictions?
+Customer: Only roofing jobs should be created in the system.

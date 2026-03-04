@@ -1,0 +1,14 @@
+Sales Rep: Welcome to the Clara demo.
+Customer: Hello, this is Laura from Elite Roofing.
+
+Sales Rep: What services does your company provide?
+Customer: Roof repairs, roof inspections and roof replacement.
+
+Sales Rep: What is considered an emergency?
+Customer: Severe roof leaks during storms.
+
+Sales Rep: How should emergency calls be handled?
+Customer: Send them to the on-call roofer.
+
+Sales Rep: What about non-emergency calls?
+Customer: Collect caller details and schedule an inspection.

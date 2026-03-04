@@ -1,0 +1,15 @@
+Agent: Let's confirm the details for Green HVAC.
+
+Customer: Sure.
+
+Agent: What are your business hours?
+Customer: Monday to Friday from 9 AM to 5 PM Central Time.
+
+Agent: What is your office address?
+Customer: 789 Pine Avenue, Chicago.
+
+Agent: What should happen if a technician cannot be reached?
+Customer: Retry two times and then create a follow-up ticket.
+
+Agent: Any system constraints?
+Customer: Only HVAC service requests should be created.

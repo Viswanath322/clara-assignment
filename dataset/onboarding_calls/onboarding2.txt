@@ -1,0 +1,15 @@
+Agent: This is the onboarding call for Bright Plumbing.
+
+Customer: Yes.
+
+Agent: Please confirm business hours.
+Customer: Monday to Saturday, 7 AM to 6 PM Pacific Time.
+
+Agent: Office location?
+Customer: 456 Oak Street, San Diego.
+
+Agent: What happens if the on-call plumber doesn't answer?
+Customer: Retry once and then send a message to dispatch.
+
+Agent: Any special integration constraints?
+Customer: Only create plumbing jobs in the system, nothing else.

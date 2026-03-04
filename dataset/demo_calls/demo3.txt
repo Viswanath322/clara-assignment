@@ -1,0 +1,14 @@
+Sales Rep: Welcome to the demo call.
+Customer: Hello, this is David from Green HVAC.
+
+Sales Rep: What services does your company support?
+Customer: HVAC installation, HVAC repair and maintenance.
+
+Sales Rep: What situations are emergencies?
+Customer: Complete HVAC failure in extreme weather.
+
+Sales Rep: How should emergency calls be handled?
+Customer: Route to the on-call technician.
+
+Sales Rep: What about normal calls?
+Customer: Collect customer information and schedule a technician visit.

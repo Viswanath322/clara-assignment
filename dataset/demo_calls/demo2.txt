@@ -1,0 +1,14 @@
+Sales Rep: Hello and welcome to the Clara demo.
+Customer: Thanks, I'm Sarah from Bright Plumbing.
+
+Sales Rep: What services do you provide?
+Customer: Plumbing repairs, leak detection and drain cleaning.
+
+Sales Rep: How do you define emergencies?
+Customer: Major leaks or burst pipes.
+
+Sales Rep: Who should receive emergency calls?
+Customer: Send them to the on-call plumber.
+
+Sales Rep: And normal service requests?
+Customer: Transfer to the office receptionist during business hours.

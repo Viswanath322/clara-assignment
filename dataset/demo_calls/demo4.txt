@@ -1,0 +1,14 @@
+Sales Rep: Thanks for joining today's demo.
+Customer: Hi, I'm Mike from Quick Garage Doors.
+
+Sales Rep: What services do you provide?
+Customer: Garage door repair, installation and maintenance.
+
+Sales Rep: What counts as an emergency?
+Customer: A door stuck open or completely broken.
+
+Sales Rep: Where should emergency calls go?
+Customer: To the on-call technician.
+
+Sales Rep: And normal issues?
+Customer: Transfer to office staff if available.
